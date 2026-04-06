@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dashboard-overview.html</title>
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <div class="screen-adapter">
+    <div class="screen">
+      <div id="topbar"></div>
+
+      <div class="main">
+        <div class="section-kpi kpi-grid-4">
+          <div class="kpi-card">
+            <div class="kpi-title">年度产值</div>
+            <div class="kpi-value-row">
+              <div class="kpi-value">109.6<span class="kpi-unit">亿</span></div>
+              <div class="kpi-yoy up">▲ 8.7%</div>
+            </div>
+            <div class="kpi-meta">目标 118.0亿 ｜ 完成率 <strong>92.9%</strong></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">年度成本</div>
+            <div class="kpi-value-row">
+              <div class="kpi-value">86.9<span class="kpi-unit">亿</span></div>
+              <div class="kpi-yoy up">▲ 6.2%</div>
+            </div>
+            <div class="kpi-meta">预算 90.0亿 ｜ 执行率 <strong>96.6%</strong></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">年度回款</div>
+            <div class="kpi-value-row">
+              <div class="kpi-value">90.2<span class="kpi-unit">亿</span></div>
+              <div class="kpi-yoy up">▲ 11.3%</div>
+            </div>
+            <div class="kpi-meta">目标 96.0亿 ｜ 完成率 <strong>94.0%</strong></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">实际利润率</div>
+            <div class="kpi-value-row">
+              <div class="kpi-value">20.7<span class="kpi-unit">%</span></div>
+              <div class="kpi-yoy down">▼ 1.8pct</div>
+            </div>
+            <div class="kpi-meta">目标 22.0% ｜ 偏差 <strong>-1.3pct</strong></div>
+          </div>
+        </div>
+
+        <div class="row h-220">
+          <div class="panel w-42">
+            <div class="panel-hd">
+              <div class="panel-title">经营质量概览</div>
+              <div class="panel-sub"></div>
+            </div>
+            <div class="panel-bd">
+              <div class="kpi-grid-4" style="height:100%;">
+                <div class="metric-item" style="display:flex;flex-direction:column;justify-content:center;">
+                  <div class="metric-label">产值达成</div>
+                  <div class="metric-main"><strong>93</strong><span class="metric-tag tag-blue">▲2.4</span></div>
+                  <div class="progress-line" style="margin-top:10px;"><div class="progress-fill fill-blue" style="width:93%"></div></div>
+                </div>
+                <div class="metric-item" style="display:flex;flex-direction:column;justify-content:center;">
+                  <div class="metric-label">成本控制</div>
+                  <div class="metric-main"><strong>88</strong><span class="metric-tag tag-green">▲1.1</span></div>
+                  <div class="progress-line" style="margin-top:10px;"><div class="progress-fill fill-green" style="width:88%"></div></div>
+                </div>
+                <div class="metric-item" style="display:flex;flex-direction:column;justify-content:center;">
+                  <div class="metric-label">回款兑现</div>
+                  <div class="metric-main"><strong>94</strong><span class="metric-tag tag-blue">▲3.6</span></div>
+                  <div class="progress-line" style="margin-top:10px;"><div class="progress-fill fill-blue" style="width:94%"></div></div>
+                </div>
+                <div class="metric-item" style="display:flex;flex-direction:column;justify-content:center;">
+                  <div class="metric-label">营收质量</div>
+                  <div class="metric-main"><strong>79</strong><span class="metric-tag tag-orange">▼0.8</span></div>
+                  <div class="progress-line" style="margin-top:10px;"><div class="progress-fill fill-orange" style="width:79%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel w-58">
+            <div class="panel-hd">
+              <div class="panel-title">年度经营趋势</div>
+              <div class="panel-sub"></div>
+            </div>
+            <div class="panel-bd">
+              <div id="trendLine" class="chart"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row h-220">
+          <div class="panel w-42">
+            <div class="panel-hd">
+              <div class="panel-title">质量指标矩阵</div>
+              <div class="panel-sub"></div>
+            </div>
+            <div class="panel-bd">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:100%;">
+                <div class="metric-item"><div class="metric-label">回款转化率</div><div class="metric-main"><strong>82.3%</strong><span class="metric-tag tag-green">稳定</span></div></div>
+                <div class="metric-item"><div class="metric-label">应收周转天数</div><div class="metric-main"><strong>96天</strong><span class="metric-tag tag-orange">偏高</span></div></div>
+                <div class="metric-item"><div class="metric-label">高风险项目占比</div><div class="metric-main"><strong>13.5%</strong><span class="metric-tag tag-red">关注</span></div></div>
+                <div class="metric-item"><div class="metric-label">利润兑现率</div><div class="metric-main"><strong>94.1%</strong><span class="metric-tag tag-blue">可控</span></div></div>
+                <div class="metric-item"><div class="metric-label">收入确认完整率</div><div class="metric-main"><strong>97.6%</strong><span class="metric-tag tag-green">正常</span></div></div>
+                <div class="metric-item"><div class="metric-label">逾期应收占比</div><div class="metric-main"><strong>11.8%</strong><span class="metric-tag tag-orange">承压</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel w-58 clickable" onclick="location.href='production-l2.html'">
+            <div class="panel-hd">
+              <div class="panel-title">异常实体 / 项目预警清单</div>
+              <div class="panel-sub"><span class="drill-flag">⦿ 可下钻</span></div>
+            </div>
+            <div class="panel-bd">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>序号</th>
+                      <th>对象</th>
+                      <th>层级</th>
+                      <th>产值偏差</th>
+                      <th>成本偏差</th>
+                      <th>回款偏差</th>
+                      <th>利润率</th>
+                      <th>风险</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="rank-no no1">1</span></td><td>华中分公司</td><td>实体</td><td>-21.7%</td><td>+6.8%</td><td>-18.4%</td><td>16.2%</td><td><span class="risk-pill s-bad">高</span></td></tr>
+                    <tr><td><span class="rank-no no2">2</span></td><td>珠海海岸线整治项目</td><td>项目</td><td>-46.7%</td><td>+9.5%</td><td>-31.2%</td><td>11.8%</td><td><span class="risk-pill s-bad">高</span></td></tr>
+                    <tr><td><span class="rank-no no3">3</span></td><td>西南分公司</td><td>实体</td><td>-9.4%</td><td>+4.1%</td><td>-13.6%</td><td>18.9%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+                    <tr><td><span class="rank-no noN">4</span></td><td>武汉生态修复二期</td><td>项目</td><td>-18.2%</td><td>+7.4%</td><td>-22.7%</td><td>14.9%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+                    <tr><td><span class="rank-no noN">5</span></td><td>北方分公司</td><td>实体</td><td>-6.3%</td><td>+1.2%</td><td>-5.7%</td><td>19.6%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+                    <tr><td><span class="rank-no noN">6</span></td><td>佛山湿地公园提升</td><td>项目</td><td>-12.8%</td><td>+5.9%</td><td>-9.3%</td><td>17.1%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="drill-tip">↘ 查看明细</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row h-320">
+          <div class="panel w-50 clickable" onclick="location.href='production-l1.html'">
+            <div class="panel-hd">
+              <div class="panel-title">经济实体经营排名</div>
+              <div class="panel-sub"><span class="drill-flag">⦿ 可下钻</span></div>
+            </div>
+            <div class="panel-bd">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>排名</th>
+                      <th>经济实体</th>
+                      <th>年度产值</th>
+                      <th>完成率</th>
+                      <th>利润率</th>
+                      <th>回款率</th>
+                      <th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="rank-no no1">1</span></td><td>星河园林</td><td>28.8亿</td><td>96.0%</td><td>23.1%</td><td>90.4%</td><td><span class="status-pill s-good">优</span></td></tr>
+                    <tr><td><span class="rank-no no2">2</span></td><td>华南分公司</td><td>23.6亿</td><td>95.2%</td><td>22.4%</td><td>88.7%</td><td><span class="status-pill s-good">优</span></td></tr>
+                    <tr><td><span class="rank-no no3">3</span></td><td>北方分公司</td><td>19.1亿</td><td>93.7%</td><td>19.6%</td><td>84.8%</td><td><span class="status-pill s-mid">良</span></td></tr>
+                    <tr><td><span class="rank-no noN">4</span></td><td>西南分公司</td><td>19.3亿</td><td>90.6%</td><td>18.9%</td><td>82.1%</td><td><span class="status-pill s-mid">良</span></td></tr>
+                    <tr><td><span class="rank-no noN">5</span></td><td>华中分公司</td><td>18.8亿</td><td>78.3%</td><td>16.2%</td><td>74.5%</td><td><span class="status-pill s-bad">预警</span></td></tr>
+                    <tr><td><span class="rank-no noN">6</span></td><td>生态科技事业部</td><td>7.6亿</td><td>87.4%</td><td>18.1%</td><td>81.6%</td><td><span class="status-pill s-mid">关注</span></td></tr>
+                    <tr><td><span class="rank-no noN">7</span></td><td>市政景观事业部</td><td>4.7亿</td><td>90.4%</td><td>17.9%</td><td>79.5%</td><td><span class="status-pill s-mid">关注</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="drill-tip">↘ 查看明细</div>
+            </div>
+          </div>
+
+          <div class="panel w-50">
+            <div class="panel-hd">
+              <div class="panel-title">营收兑现结构</div>
+              <div class="panel-sub"></div>
+            </div>
+            <div class="panel-bd split-2">
+              <div id="revenueRing" class="chart"></div>
+              <div class="col" style="justify-content:center">
+                <div>
+                  <div style="font-size:12px;color:#6b7a90;margin-bottom:6px;">累计收入确认</div>
+                  <div style="font-size:22px;font-weight:800;color:#223247;">103.4亿</div>
+                  <div class="progress-line" style="margin-top:8px;"><div class="progress-fill fill-blue" style="width:97.6%"></div></div>
+                </div>
+                <div>
+                  <div style="font-size:12px;color:#6b7a90;margin-bottom:6px;">累计应收余额</div>
+                  <div style="font-size:22px;font-weight:800;color:#223247;">13.2亿</div>
+                  <div class="progress-line" style="margin-top:8px;"><div class="progress-fill fill-orange" style="width:38%"></div></div>
+                </div>
+                <div>
+                  <div style="font-size:12px;color:#6b7a90;margin-bottom:6px;">逾期应收余额</div>
+                  <div style="font-size:22px;font-weight:800;color:#223247;">4.7亿</div>
+                  <div class="progress-line" style="margin-top:8px;"><div class="progress-fill fill-red" style="width:11.8%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script>
+mountBasePage('topbar','经营管理驾驶舱','overview');
+const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const actualOutput = [7.1,4.8,8.9,9.6,8.4,10.1,9.1,10.8,9.6,11.7,9.5,10.0];
+const actualCost = [5.8,4.0,7.1,7.8,6.8,8.2,7.3,8.9,7.5,9.1,7.6,8.8];
+const actualCollection = [3.2,2.4,5.9,6.6,5.2,8.0,6.1,10.5,7.3,12.1,9.2,13.7];
+initChart('trendLine').setOption({
+  tooltip:{trigger:'axis'},
+  legend:{top:0,textStyle:{color:'#617289',fontSize:12}},
+  grid:{left:40,right:20,top:34,bottom:24},
+  xAxis:{type:'category',data:months,axisLine:{lineStyle:{color:'#cfd8e3'}},axisLabel:{color:'#617289',fontSize:11}},
+  yAxis:{type:'value',name:'亿',nameTextStyle:{color:'#617289'},splitLine:{lineStyle:{color:'#edf2f7'}},axisLabel:{color:'#617289',fontSize:11}},
+  series:[
+    {name:'产值',type:'line',smooth:.35,data:actualOutput,symbol:'circle',symbolSize:6,lineStyle:{width:3,color:'#2f6bff'},itemStyle:{color:'#2f6bff'},areaStyle:{color:'rgba(47,107,255,.08)'}},
+    {name:'成本',type:'line',smooth:.35,data:actualCost,symbol:'circle',symbolSize:6,lineStyle:{width:3,color:'#7a5cff'},itemStyle:{color:'#7a5cff'}},
+    {name:'回款',type:'line',smooth:.35,data:actualCollection,symbol:'circle',symbolSize:6,lineStyle:{width:3,color:'#16b26a'},itemStyle:{color:'#16b26a'}}
+  ]
+});
+initChart('revenueRing').setOption({
+  title:[
+    {text:'87.2%',left:'center',top:'39%',textStyle:{fontSize:24,fontWeight:800,color:'#1f2d3d'}},
+    {text:'收入兑现率',left:'center',top:'56%',textStyle:{fontSize:12,color:'#6b7a90',fontWeight:600}}
+  ],
+  series:[{
+    type:'pie',
+    radius:['60%','80%'],
+    center:['50%','48%'],
+    label:{show:false},
+    data:[
+      {value:90.2,name:'累计回款',itemStyle:{color:'#2f6bff'}},
+      {value:13.2,name:'应收余额',itemStyle:{color:'#e6edf7'}}
+    ]
+  }]
+});
+</script>
+</body>
+</html>

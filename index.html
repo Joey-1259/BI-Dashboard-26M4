@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>index.html</title>
+  <link rel="stylesheet" href="assets/css/common.css" />
+</head>
+<body>
+<div id="app">
+  <div class="screen-adapter">
+    <div class="screen">
+      <div id="topbar"></div>
+
+      <div class="main">
+        <div class="index-hero">
+          <div class="index-hero-left">
+            <h2>集团经营 BI 可视化驾驶舱</h2>
+            <p>
+              面向集团经营分析、月度经营会、领导汇报和项目穿透管理场景设计。<br>
+              统一基准年月：2025-12，覆盖经营总览、产值、成本、回款、营收、项目360等核心模块。
+            </p>
+          </div>
+          <div class="index-hero-right">
+            <div class="index-mini">
+              <div class="label">看板数量</div>
+              <div class="value">8</div>
+            </div>
+            <div class="index-mini">
+              <div class="label">统一口径</div>
+              <div class="value" style="font-size:22px;">2025-12</div>
+            </div>
+            <div class="index-mini">
+              <div class="label">支持层级</div>
+              <div class="value" style="font-size:22px;">L1 / L2 / 360</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-grid">
+          <a class="index-card" href="dashboard-overview.html">
+            <div>
+              <div class="top">
+                <h3>经营管理驾驶舱</h3>
+                <span class="num">01</span>
+              </div>
+              <p>集团经营结果总览，聚焦产值、成本、回款、利润率、风险预警与营收兑现结构。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="production-l1.html">
+            <div>
+              <div class="top">
+                <h3>产值进度看板 L1</h3>
+                <span class="num">02</span>
+              </div>
+              <p>集团层产值计划与实际、实体达成对比、关键项目偏差及实体产值明细。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="production-l2.html">
+            <div>
+              <div class="top">
+                <h3>产值进度看板 L2</h3>
+                <span class="num">03</span>
+              </div>
+              <p>以华中分公司为例，下钻到实体层观察项目结构、项目偏差与项目清单。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="cost-l1.html">
+            <div>
+              <div class="top">
+                <h3>成本管控看板 L1</h3>
+                <span class="num">04</span>
+              </div>
+              <p>集团成本预算执行、成本率、超预算项目、成本科目结构与实体成本表现。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="cost-l2-greening.html">
+            <div>
+              <div class="top">
+                <h3>成本管控看板 L2</h3>
+                <span class="num">05</span>
+              </div>
+              <p>以“绿化”科目为例，下钻成本科目执行偏差、项目穿透与成本结构明细。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="collection-l1.html">
+            <div>
+              <div class="top">
+                <h3>回款进度看板</h3>
+                <span class="num">06</span>
+              </div>
+              <p>集团回款计划执行、账龄结构、逾期应收、实体对比与重点项目回款清单。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="revenue-l1.html">
+            <div>
+              <div class="top">
+                <h3>营收状况看板</h3>
+                <span class="num">07</span>
+              </div>
+              <p>产值确认、收入确认、应收应付、营收真实性与兑现质量一体化展示。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+
+          <a class="index-card" href="project-detail.html">
+            <div>
+              <div class="top">
+                <h3>单项目 360 看板</h3>
+                <span class="num">08</span>
+              </div>
+              <p>项目360全景，贯通合同、产值、成本、回款、生命周期与支付链条。</p>
+            </div>
+            <span class="index-btn">进入看板</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script>
+mountBasePage('topbar','BI看板首页','');
+</script>
+</body>
+</html>

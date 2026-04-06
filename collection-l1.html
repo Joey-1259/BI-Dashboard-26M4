@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>collection-l1.html</title>
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="app"><div class="screen-adapter"><div class="screen">
+<div id="topbar"></div>
+<div class="main">
+  <div class="section-kpi kpi-grid-4">
+    <div class="kpi-card"><div class="kpi-title">年度回款计划</div><div class="kpi-value-row"><div class="kpi-value">96.0<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 8.4%</div></div><div class="kpi-meta">较上年计划增长</div></div>
+    <div class="kpi-card"><div class="kpi-title">累计实际回款</div><div class="kpi-value-row"><div class="kpi-value">90.2<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 11.3%</div></div><div class="kpi-meta">计划完成率 <strong>94.0%</strong></div></div>
+    <div class="kpi-card"><div class="kpi-title">累计应收余额</div><div class="kpi-value-row"><div class="kpi-value">13.2<span class="kpi-unit">亿</span></div><div class="kpi-yoy down">▼ 4.1%</div></div><div class="kpi-meta">较去年末有所下降</div></div>
+    <div class="kpi-card"><div class="kpi-title">逾期应收占比</div><div class="kpi-value-row"><div class="kpi-value">11.8<span class="kpi-unit">%</span></div><div class="kpi-yoy down">▼ 1.2pct</div></div><div class="kpi-meta">账龄结构略有改善</div></div>
+  </div>
+
+  <div class="row h-300">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">月度回款计划与实际</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="collectionTrend" class="chart"></div></div>
+    </div>
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">账龄结构</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="agingPie" class="chart"></div></div>
+    </div>
+  </div>
+
+  <div class="row h-320">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">经济实体回款表现</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="entityCollection" class="chart"></div></div>
+    </div>
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">重点项目回款清单</div><div class="panel-sub"></div></div>
+      <div class="panel-bd">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>项目名称</th><th>累计产值</th><th>累计回款</th><th>回款率</th><th>逾期金额</th><th>账龄</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>珠海海岸线整治项目</td><td>1.60亿</td><td>0.93亿</td><td>58.1%</td><td>0.24亿</td><td>180天+</td><td><span class="status-pill s-bad">预警</span></td></tr>
+              <tr><td>武汉生态修复二期</td><td>3.60亿</td><td>2.75亿</td><td>76.4%</td><td>0.31亿</td><td>90-180天</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>成都天府绿轴项目</td><td>4.00亿</td><td>3.02亿</td><td>75.5%</td><td>0.28亿</td><td>90-180天</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>佛山湿地公园提升</td><td>2.70亿</td><td>2.18亿</td><td>80.7%</td><td>0.17亿</td><td>60-90天</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>南沙生态廊道项目</td><td>5.00亿</td><td>4.43亿</td><td>88.6%</td><td>0.06亿</td><td>30-60天</td><td><span class="status-pill s-good">正常</span></td></tr>
+              <tr><td>深圳湾景观提升</td><td>4.70亿</td><td>4.25亿</td><td>90.4%</td><td>0.05亿</td><td>30天内</td><td><span class="status-pill s-good">正常</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div></div>
+<script src="assets/js/common.js"></script>
+<script>
+mountBasePage('topbar','回款进度看板','collection');
+const months=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+initChart('collectionTrend').setOption({
+  tooltip:{trigger:'axis'},legend:{top:0,textStyle:{color:'#617289',fontSize:12}},
+  grid:{left:40,right:20,top:34,bottom:24},
+  xAxis:{type:'category',data:months,axisLabel:{color:'#617289',fontSize:11}},
+  yAxis:{type:'value',name:'亿',axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  series:[
+    {name:'回款计划',type:'bar',barWidth:18,data:[3.0,2.8,5.6,6.3,5.7,7.0,6.5,8.1,7.0,9.6,10.7,13.7],itemStyle:{color:'rgba(22,178,106,.28)',borderRadius:[6,6,0,0]}},
+    {name:'实际回款',type:'line',smooth:.35,data:[3.2,2.4,5.9,6.6,5.2,8.0,6.1,10.5,7.3,12.1,9.2,13.7],lineStyle:{width:3,color:'#16b26a'},itemStyle:{color:'#16b26a'},areaStyle:{color:'rgba(22,178,106,.08)'}}
+  ]
+});
+initChart('agingPie').setOption({
+  tooltip:{trigger:'item'},legend:{bottom:0,textStyle:{color:'#617289',fontSize:11}},
+  series:[{type:'pie',radius:['40%','68%'],center:['50%','44%'],label:{formatter:'{b}\n{d}%'},
+    data:[
+      {value:4.6,name:'30天内',itemStyle:{color:'#16b26a'}},
+      {value:3.1,name:'30-60天',itemStyle:{color:'#2f6bff'}},
+      {value:2.4,name:'60-90天',itemStyle:{color:'#7a5cff'}},
+      {value:1.8,name:'90-180天',itemStyle:{color:'#ff9f43'}},
+      {value:1.3,name:'180天+',itemStyle:{color:'#f05252'}}
+    ]}]
+});
+initChart('entityCollection').setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  legend:{top:0,textStyle:{color:'#617289',fontSize:12}},
+  grid:{left:90,right:20,top:34,bottom:20},
+  xAxis:{type:'value',axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  yAxis:{type:'category',data:['星河园林','华南分公司','北方分公司','西南分公司','华中分公司'],axisLabel:{color:'#617289',fontSize:11}},
+  series:[
+    {name:'应收余额',type:'bar',data:[2.1,2.4,2.6,2.9,3.2],barWidth:14,itemStyle:{color:'#dfe8f7',borderRadius:[0,8,8,0]}},
+    {name:'累计回款',type:'bar',data:[26.7,20.9,16.2,15.8,10.6],barWidth:14,itemStyle:{color:'#16b26a',borderRadius:[0,8,8,0]}}
+  ]
+});
+</script>
+</body>
+</html>

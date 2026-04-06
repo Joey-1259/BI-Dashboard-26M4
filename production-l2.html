@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>production-l2.html</title>
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="app"><div class="screen-adapter"><div class="screen">
+<div id="topbar"></div>
+<div class="main">
+  <div class="panel" style="height:46px">
+    <div class="panel-bd" style="height:100%;display:flex;align-items:center;padding:0 14px;">
+      <div class="breadcrumb"><span>产值进度看板</span><span>></span><span>L1集团总览</span><span>></span><span>华中分公司</span></div>
+    </div>
+  </div>
+
+  <div class="section-kpi kpi-grid-4">
+    <div class="kpi-card"><div class="kpi-title">年度计划产值</div><div class="kpi-value-row"><div class="kpi-value">24.0<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 6.0%</div></div><div class="kpi-meta">五大实体中目标规模排名第2</div></div>
+    <div class="kpi-card"><div class="kpi-title">累计完成产值</div><div class="kpi-value-row"><div class="kpi-value">18.8<span class="kpi-unit">亿</span></div><div class="kpi-yoy down">▼ 7.4%</div></div><div class="kpi-meta">较目标差额 <strong>5.2亿</strong></div></div>
+    <div class="kpi-card"><div class="kpi-title">累计完成率</div><div class="kpi-value-row"><div class="kpi-value">78.3<span class="kpi-unit">%</span></div><div class="kpi-yoy down">▼ 11.1pct</div></div><div class="kpi-meta">低于集团均值 <strong>14.6pct</strong></div></div>
+    <div class="kpi-card"><div class="kpi-title">重点项目达成率</div><div class="kpi-value-row"><div class="kpi-value">72.6<span class="kpi-unit">%</span></div><div class="kpi-yoy down">▼ 9.5pct</div></div><div class="kpi-meta">6个重点项目中 3个明显滞后</div></div>
+  </div>
+
+  <div class="row h-280">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">华中分公司月度产值趋势</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="entityTrend" class="chart"></div></div>
+    </div>
+    <div class="panel w-50 clickable" onclick="location.href='project-detail.html'">
+      <div class="panel-hd"><div class="panel-title">项目贡献结构</div><div class="panel-sub"><span class="drill-flag">⦿ 可下钻</span></div></div>
+      <div class="panel-bd"><div id="projectPie" class="chart"></div><div class="drill-tip">↘ 查看明细</div></div>
+    </div>
+  </div>
+
+  <div class="row h-360">
+    <div class="panel clickable" style="width:100%" onclick="location.href='project-detail.html'">
+      <div class="panel-hd"><div class="panel-title">项目明细清单</div><div class="panel-sub"><span class="drill-flag">⦿ 可下钻</span></div></div>
+      <div class="panel-bd">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>序号</th><th>项目名称</th><th>项目经理</th><th>合同额</th><th>年度计划</th><th>累计产值</th><th>完成率</th><th>同比</th><th>偏差</th><th>累计回款</th><th>回款率</th><th>风险</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>武汉生态修复二期</td><td>刘洋</td><td>8.6亿</td><td>4.4亿</td><td>3.6亿</td><td>81.8%</td><td>-9.7%</td><td>-18.2%</td><td>2.75亿</td><td>76.4%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+              <tr><td>2</td><td>珠海海岸线整治项目</td><td>陈涛</td><td>5.1亿</td><td>3.0亿</td><td>1.6亿</td><td>53.3%</td><td>-18.2%</td><td>-46.7%</td><td>0.93亿</td><td>58.1%</td><td><span class="risk-pill s-bad">高</span></td></tr>
+              <tr><td>3</td><td>郑州城市绿心建设</td><td>王震</td><td>4.8亿</td><td>2.8亿</td><td>2.5亿</td><td>89.3%</td><td>+3.2%</td><td>-10.7%</td><td>2.06亿</td><td>82.5%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+              <tr><td>4</td><td>南昌滨江景观提升</td><td>李晨</td><td>4.2亿</td><td>2.3亿</td><td>2.1亿</td><td>91.3%</td><td>+4.9%</td><td>-8.7%</td><td>1.83亿</td><td>87.0%</td><td><span class="risk-pill s-good">低</span></td></tr>
+              <tr><td>5</td><td>长沙生态连通工程</td><td>赵磊</td><td>3.7亿</td><td>2.0亿</td><td>1.8亿</td><td>90.0%</td><td>+2.7%</td><td>-10.0%</td><td>1.44亿</td><td>80.2%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+              <tr><td>6</td><td>合肥环湖绿道项目</td><td>韩峰</td><td>3.1亿</td><td>1.5亿</td><td>1.4亿</td><td>93.3%</td><td>+5.8%</td><td>-6.7%</td><td>1.18亿</td><td>84.6%</td><td><span class="risk-pill s-good">低</span></td></tr>
+              <tr><td>7</td><td>岳阳湿地修复工程</td><td>周凯</td><td>2.4亿</td><td>1.1亿</td><td>0.9亿</td><td>81.8%</td><td>-2.6%</td><td>-18.2%</td><td>0.66亿</td><td>73.5%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+              <tr><td>8</td><td>荆州滨水公园工程</td><td>孙博</td><td>1.9亿</td><td>0.9亿</td><td>0.9亿</td><td>100.0%</td><td>+8.1%</td><td>0.0%</td><td>0.82亿</td><td>91.2%</td><td><span class="risk-pill s-good">低</span></td></tr>
+              <tr><td>9</td><td>九江水环境综合治理</td><td>何鑫</td><td>1.7亿</td><td>0.8亿</td><td>0.7亿</td><td>87.5%</td><td>+1.6%</td><td>-12.5%</td><td>0.57亿</td><td>81.4%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+              <tr><td>10</td><td>黄石山体修复工程</td><td>杜航</td><td>1.4亿</td><td>0.7亿</td><td>0.6亿</td><td>85.7%</td><td>-1.3%</td><td>-14.3%</td><td>0.45亿</td><td>75.0%</td><td><span class="risk-pill s-mid">中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="drill-tip">↘ 查看明细</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div></div>
+<script src="assets/js/common.js"></script>
+<script>
+mountBasePage('topbar','产值进度看板','production');
+const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const plan = [1.4,1.2,1.6,1.8,1.8,1.9,2.0,2.1,2.1,2.2,2.7,3.2];
+const actual = [1.1,0.7,1.3,1.5,1.4,1.6,1.5,1.8,1.7,2.1,1.7,1.4];
+initChart('entityTrend').setOption({
+  tooltip:{trigger:'axis'},
+  legend:{top:0,textStyle:{color:'#617289',fontSize:12}},
+  grid:{left:40,right:20,top:34,bottom:24},
+  xAxis:{type:'category',data:months,axisLabel:{color:'#617289',fontSize:11},axisLine:{lineStyle:{color:'#ccd7e3'}}},
+  yAxis:{type:'value',name:'亿',nameTextStyle:{color:'#617289'},axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  series:[
+    {name:'计划',type:'bar',barWidth:18,data:plan,itemStyle:{color:'rgba(111,156,255,.55)',borderRadius:[6,6,0,0]}},
+    {name:'实际',type:'line',smooth:.35,data:actual,symbol:'circle',symbolSize:6,lineStyle:{width:3,color:'#2f6bff'},itemStyle:{color:'#2f6bff'},areaStyle:{color:'rgba(47,107,255,.08)'}}
+  ]
+});
+initChart('projectPie').setOption({
+  tooltip:{trigger:'item'},
+  legend:{bottom:0,textStyle:{color:'#617289',fontSize:11}},
+  series:[{
+    type:'pie',radius:['42%','68%'],center:['50%','44%'],
+    label:{formatter:'{b}\n{d}%',fontSize:11,color:'#42546b'},
+    data:[
+      {value:3.6,name:'武汉生态修复二期',itemStyle:{color:'#2f6bff'}},
+      {value:2.5,name:'郑州城市绿心',itemStyle:{color:'#16b26a'}},
+      {value:2.1,name:'南昌滨江',itemStyle:{color:'#7a5cff'}},
+      {value:1.8,name:'长沙生态连通',itemStyle:{color:'#ff9f43'}},
+      {value:1.6,name:'珠海海岸线',itemStyle:{color:'#f05252'}},
+      {value:7.2,name:'其他项目',itemStyle:{color:'#cfd8e8'}}
+    ]
+  }]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cost-l1.html</title>
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="app"><div class="screen-adapter"><div class="screen">
+<div id="topbar"></div>
+<div class="main">
+  <div class="section-kpi kpi-grid-4">
+    <div class="kpi-card"><div class="kpi-title">年度成本预算</div><div class="kpi-value-row"><div class="kpi-value">90.0<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 5.1%</div></div><div class="kpi-meta">较上年预算增加 <strong>4.4亿</strong></div></div>
+    <div class="kpi-card"><div class="kpi-title">累计实际成本</div><div class="kpi-value-row"><div class="kpi-value">86.9<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 6.2%</div></div><div class="kpi-meta">预算执行率 <strong>96.6%</strong></div></div>
+    <div class="kpi-card"><div class="kpi-title">综合成本率</div><div class="kpi-value-row"><div class="kpi-value">79.3<span class="kpi-unit">%</span></div><div class="kpi-yoy down">▼ 0.6pct</div></div><div class="kpi-meta">对应产值口径测算</div></div>
+    <div class="kpi-card"><div class="kpi-title">超预算项目占比</div><div class="kpi-value-row"><div class="kpi-value">14.8<span class="kpi-unit">%</span></div><div class="kpi-yoy up">▲ 1.9pct</div></div><div class="kpi-meta">重点关注绿化与分包科目</div></div>
+  </div>
+
+  <div class="row h-300">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">月度成本预算与实际</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="costTrend" class="chart"></div></div>
+    </div>
+    <div class="panel w-50 clickable" onclick="location.href='cost-l2-greening.html'">
+      <div class="panel-hd"><div class="panel-title">成本科目结构</div><div class="panel-sub"><span class="drill-flag">⦿ 可下钻</span></div></div>
+      <div class="panel-bd"><div id="costStruct" class="chart"></div><div class="drill-tip">↘ 查看明细</div></div>
+    </div>
+  </div>
+
+  <div class="row h-320">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">经济实体成本表现</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="entityCost" class="chart"></div></div>
+    </div>
+    <div class="panel w-50 clickable" onclick="location.href='cost-l2-greening.html'">
+      <div class="panel-hd"><div class="panel-title">超预算项目清单</div><div class="panel-sub"><span class="drill-flag">⦿ 可下钻</span></div></div>
+      <div class="panel-bd">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>项目名称</th><th>所属实体</th><th>预算成本</th><th>实际成本</th><th>偏差</th><th>主超支科目</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>珠海海岸线整治项目</td><td>华中分公司</td><td>1.30亿</td><td>1.42亿</td><td>+9.5%</td><td>绿化工程</td><td><span class="status-pill s-bad">超预算</span></td></tr>
+              <tr><td>武汉生态修复二期</td><td>华中分公司</td><td>2.76亿</td><td>2.96亿</td><td>+7.4%</td><td>分包工程</td><td><span class="status-pill s-bad">超预算</span></td></tr>
+              <tr><td>佛山湿地公园提升</td><td>北方分公司</td><td>1.94亿</td><td>2.05亿</td><td>+5.9%</td><td>材料设备</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>成都天府绿轴项目</td><td>西南分公司</td><td>3.28亿</td><td>3.42亿</td><td>+4.3%</td><td>绿化工程</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>郑州城市绿心建设</td><td>华中分公司</td><td>1.98亿</td><td>2.04亿</td><td>+3.0%</td><td>人工机械</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>南沙生态廊道项目</td><td>华南分公司</td><td>3.51亿</td><td>3.48亿</td><td>-0.9%</td><td>—</td><td><span class="status-pill s-good">正常</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="drill-tip">↘ 查看明细</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div></div>
+<script src="assets/js/common.js"></script>
+<script>
+mountBasePage('topbar','成本管控看板','cost');
+const months=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const budget=[5.9,5.2,6.4,6.8,6.7,7.0,7.1,7.4,7.6,7.8,10.2,11.9];
+const actual=[5.8,4.0,7.1,7.8,6.8,8.2,7.3,8.9,7.5,9.1,7.6,8.8];
+initChart('costTrend').setOption({
+  tooltip:{trigger:'axis'},legend:{top:0,textStyle:{color:'#617289',fontSize:12}},
+  grid:{left:40,right:20,top:34,bottom:24},
+  xAxis:{type:'category',data:months,axisLabel:{color:'#617289',fontSize:11},axisLine:{lineStyle:{color:'#ccd7e3'}}},
+  yAxis:{type:'value',name:'亿',axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  series:[
+    {name:'预算成本',type:'bar',barWidth:18,data:budget,itemStyle:{color:'rgba(122,92,255,.28)',borderRadius:[6,6,0,0]}},
+    {name:'实际成本',type:'line',smooth:.35,data:actual,symbol:'circle',symbolSize:6,lineStyle:{width:3,color:'#7a5cff'},itemStyle:{color:'#7a5cff'},areaStyle:{color:'rgba(122,92,255,.08)'}}
+  ]
+});
+initChart('costStruct').setOption({
+  tooltip:{trigger:'item'},legend:{bottom:0,textStyle:{color:'#617289',fontSize:11}},
+  series:[{type:'pie',radius:['40%','68%'],center:['50%','44%'],label:{formatter:'{b}\n{d}%',fontSize:11},
+    data:[
+      {value:26.4,name:'绿化工程',itemStyle:{color:'#2f6bff'}},
+      {value:19.8,name:'土建工程',itemStyle:{color:'#16b26a'}},
+      {value:12.7,name:'材料设备',itemStyle:{color:'#7a5cff'}},
+      {value:9.1,name:'人工机械',itemStyle:{color:'#ff9f43'}},
+      {value:18.9,name:'分包工程',itemStyle:{color:'#f05252'}}
+    ]}]
+});
+initChart('entityCost').setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  grid:{left:90,right:20,top:20,bottom:20},
+  xAxis:{type:'value',axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  yAxis:{type:'category',data:['华中分公司','西南分公司','北方分公司','华南分公司','星河园林'],axisLabel:{color:'#617289',fontSize:11}},
+  series:[{type:'bar',data:[16.7,15.2,14.8,18.2,22.0],barWidth:16,itemStyle:{color:'#7a5cff',borderRadius:[0,8,8,0]}}]
+});
+</script>
+</body>
+</html>

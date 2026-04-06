@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cost-l2-greening.html</title>
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="app"><div class="screen-adapter"><div class="screen">
+<div id="topbar"></div>
+<div class="main">
+  <div class="panel" style="height:46px"><div class="panel-bd" style="height:100%;display:flex;align-items:center;padding:0 14px;"><div class="breadcrumb"><span>成本管控看板</span><span>></span><span>L1集团总览</span><span>></span><span>绿化科目</span></div></div></div>
+
+  <div class="section-kpi kpi-grid-4">
+    <div class="kpi-card"><div class="kpi-title">绿化科目预算</div><div class="kpi-value-row"><div class="kpi-value">26.1<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 6.8%</div></div><div class="kpi-meta">年度预算口径</div></div>
+    <div class="kpi-card"><div class="kpi-title">绿化实际成本</div><div class="kpi-value-row"><div class="kpi-value">26.4<span class="kpi-unit">亿</span></div><div class="kpi-yoy up">▲ 8.2%</div></div><div class="kpi-meta">预算偏差 <strong>+1.1%</strong></div></div>
+    <div class="kpi-card"><div class="kpi-title">科目执行率</div><div class="kpi-value-row"><div class="kpi-value">101.1<span class="kpi-unit">%</span></div><div class="kpi-yoy up">▲ 1.3pct</div></div><div class="kpi-meta">略超预算执行</div></div>
+    <div class="kpi-card"><div class="kpi-title">超支项目占比</div><div class="kpi-value-row"><div class="kpi-value">18.6<span class="kpi-unit">%</span></div><div class="kpi-yoy up">▲ 2.5pct</div></div><div class="kpi-meta">华中区域偏高</div></div>
+  </div>
+
+  <div class="row h-300">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">绿化科目月度执行</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="greenTrend" class="chart"></div></div>
+    </div>
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">区域/实体科目偏差</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="greenEntity" class="chart"></div></div>
+    </div>
+  </div>
+
+  <div class="row h-340">
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">绿化科目项目清单</div><div class="panel-sub"></div></div>
+      <div class="panel-bd">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>项目名称</th><th>预算</th><th>实际</th><th>偏差</th><th>单位耗用</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>珠海海岸线整治项目</td><td>0.42亿</td><td>0.49亿</td><td>+16.7%</td><td>偏高</td><td><span class="status-pill s-bad">超支</span></td></tr>
+              <tr><td>成都天府绿轴项目</td><td>0.86亿</td><td>0.92亿</td><td>+7.0%</td><td>偏高</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>武汉生态修复二期</td><td>0.74亿</td><td>0.79亿</td><td>+6.8%</td><td>正常</td><td><span class="status-pill s-mid">关注</span></td></tr>
+              <tr><td>南沙生态廊道项目</td><td>0.88亿</td><td>0.87亿</td><td>-1.1%</td><td>正常</td><td><span class="status-pill s-good">正常</span></td></tr>
+              <tr><td>深圳湾景观提升</td><td>0.71亿</td><td>0.69亿</td><td>-2.8%</td><td>正常</td><td><span class="status-pill s-good">正常</span></td></tr>
+              <tr><td>佛山湿地公园提升</td><td>0.53亿</td><td>0.56亿</td><td>+5.7%</td><td>偏高</td><td><span class="status-pill s-mid">关注</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="panel w-50">
+      <div class="panel-hd"><div class="panel-title">绿化科目构成明细</div><div class="panel-sub"></div></div>
+      <div class="panel-bd"><div id="greenStruct" class="chart"></div></div>
+    </div>
+  </div>
+</div>
+</div></div></div>
+<script src="assets/js/common.js"></script>
+<script>
+mountBasePage('topbar','成本管控看板','cost');
+const months=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+initChart('greenTrend').setOption({
+  tooltip:{trigger:'axis'},legend:{top:0,textStyle:{color:'#617289',fontSize:12}},
+  grid:{left:40,right:20,top:34,bottom:24},
+  xAxis:{type:'category',data:months,axisLabel:{color:'#617289',fontSize:11}},
+  yAxis:{type:'value',name:'亿',axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  series:[
+    {name:'预算',type:'bar',barWidth:16,data:[1.7,1.4,1.8,1.9,1.9,2.0,2.1,2.2,2.2,2.3,2.8,3.8],itemStyle:{color:'rgba(47,107,255,.25)',borderRadius:[6,6,0,0]}},
+    {name:'实际',type:'line',smooth:.35,data:[1.5,1.1,1.9,2.1,2.0,2.1,2.2,2.3,2.1,2.5,2.0,4.6],lineStyle:{width:3,color:'#2f6bff'},itemStyle:{color:'#2f6bff'}}
+  ]
+});
+initChart('greenEntity').setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  grid:{left:90,right:20,top:20,bottom:20},
+  xAxis:{type:'value',axisLabel:{color:'#617289',fontSize:11},splitLine:{lineStyle:{color:'#edf2f7'}}},
+  yAxis:{type:'category',data:['华中分公司','西南分公司','北方分公司','华南分公司','星河园林'],axisLabel:{color:'#617289',fontSize:11}},
+  series:[{type:'bar',data:[0.28,0.11,0.07,-0.03,-0.06],barWidth:16,itemStyle:{borderRadius:[0,8,8,0],color:(p)=>p.value>0?'#f05252':'#16b26a'}}]
+});
+initChart('greenStruct').setOption({
+  tooltip:{trigger:'item'},legend:{bottom:0,textStyle:{color:'#617289',fontSize:11}},
+  series:[{type:'pie',radius:['40%','66%'],center:['50%','44%'],label:{formatter:'{b}\n{d}%'},
+    data:[
+      {value:12.2,name:'乔木灌木',itemStyle:{color:'#2f6bff'}},
+      {value:5.8,name:'地被草皮',itemStyle:{color:'#16b26a'}},
+      {value:3.4,name:'土壤基质',itemStyle:{color:'#7a5cff'}},
+      {value:2.7,name:'养护耗材',itemStyle:{color:'#ff9f43'}},
+      {value:2.3,name:'其他',itemStyle:{color:'#f05252'}}
+    ]}]
+});
+</script>
+</body>
+</html>
